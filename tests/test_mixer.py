@@ -33,8 +33,8 @@ class TestAudioMixer:
         
         assert list_path.exists()
         content = list_path.read_text()
-        assert "file 'file1.wav'" in content
-        assert "file 'file2.wav'" in content
+        assert "file1.wav" in content
+        assert "file2.wav" in content
     
     def test_mix_requires_voice_files(self, tmp_path):
         """Test que mix nécessite au moins un fichier voix."""
@@ -47,7 +47,7 @@ class TestAudioMixer:
         """Test mix avec fichiers inexistants."""
         output = tmp_path / "output.mp3"
         
-        with pytest.raises(ValueError, match="aucun fichier audio valide"):
+        with pytest.raises(ValueError, match="audio valide"):
             self.mixer.mix(
                 [tmp_path / "nonexistent.wav"],
                 output

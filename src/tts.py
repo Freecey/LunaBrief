@@ -8,8 +8,8 @@ par Luna pour Luna 🎵
 """
 
 import asyncio
-import hashlib
 import struct
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional, List, Dict, Any
 

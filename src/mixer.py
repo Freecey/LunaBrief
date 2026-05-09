@@ -176,11 +176,15 @@ class AudioMixer:
     
     def get_duration(self, file_path: Path) -> float:
         """Retourne la durée d'un fichier audio en secondes."""
-        result = self._run_ffmpeg([
-            "-i", str(file_path),
-            "-f", "null",
-            "-"
-        ])
+        try:
+            result = self._run_ffmpeg([
+                "-i", str(file_path),
+                "-f", "null",
+                "-"
+            ])
+        except RuntimeError:
+            # FFmpeg can't open file (doesn't exist, corrupted, etc.)
+            return 0.0
         
         import re
         match = re.search(r"Duration: (\d+):(\d+):(\d+\.\d+)", result.stderr)
